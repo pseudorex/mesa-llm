@@ -35,15 +35,12 @@ def normalize_dict_values(scores: dict, min_target: float, max_target: float) ->
 
     if range_val == 0:
         midpoint = (max_target - min_target) / 2 + min_target
-        for key in scores:
-            scores[key] = midpoint
-    else:
-        for key, val in scores.items():
-            scores[key] = (val - min_val) * (
-                max_target - min_target
-            ) / range_val + min_target
+        return {key: midpoint for key in scores}
 
-    return scores
+    return {
+        key: (val - min_val) * (max_target - min_target) / range_val + min_target
+        for key, val in scores.items()
+    }
 
 
 class EpisodicMemory(Memory):

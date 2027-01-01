@@ -23,12 +23,16 @@ def test_normalize_dict_floats_logic():
     assert norm[0] == 0.0
     assert norm[1] == 0.5
     assert norm[2] == 1.0
+    assert norm is not d
+    assert d == {0: 10, 1: 20, 2: 30}
 
     # Checks normalized value when range is 0
     d_tie = {0: 5, 1: 5}
     norm_tie = normalize_dict_values(d_tie, 0, 1)
     assert norm_tie[0] == 0.5
     assert norm_tie[1] == 0.5
+    assert norm_tie is not d_tie
+    assert d_tie == {0: 5, 1: 5}
 
 
 def test_normalize_dict_floats_logic_when_empty():
